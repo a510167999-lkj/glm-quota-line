@@ -9,6 +9,7 @@ import {
 import { applyTheme } from "./theme.js";
 import { buildStatusViewModel } from "./viewModel.js";
 import { createRenderData } from "../context/index.js";
+import { formatTokenCount } from "../../shared/utils.js";
 
 class ComponentRenderer {
   constructor(model, globalConfig, style) {
@@ -215,6 +216,21 @@ class ContextRenderer extends ComponentRenderer {
   }
 }
 
+class SessionTokensRenderer extends ComponentRenderer {
+  render(config, ctxModel) {
+    if (!ctxModel?.tokenUsage || this.style === "compact") return null;
+
+    const { totalAll, output } = ctxModel.tokenUsage;
+    const formatted = formatTokenCount(totalAll);
+    if (!formatted) return null;
+
+    return [
+      { text: " | ses ", tone: "muted" },
+      { text: formatted, tone: "neutral" }
+    ];
+  }
+}
+
 class StatusLineRenderer {
   constructor(model, globalConfig, style) {
     this.model = model;
@@ -224,7 +240,8 @@ class StatusLineRenderer {
       [COMPONENT_TYPES.PRIMARY]: new PrimaryQuotaRenderer(model, globalConfig, style),
       [COMPONENT_TYPES.WEEKLY]: new WeeklyQuotaRenderer(model, globalConfig, style),
       [COMPONENT_TYPES.RESET]: new ResetTimeRenderer(model, globalConfig, style),
-      [COMPONENT_TYPES.CONTEXT]: new ContextRenderer(model, globalConfig, style)
+      [COMPONENT_TYPES.CONTEXT]: new ContextRenderer(model, globalConfig, style),
+      [COMPONENT_TYPES.SESSION_TOKENS]: new SessionTokensRenderer(model, globalConfig, style)
     };
   }
 

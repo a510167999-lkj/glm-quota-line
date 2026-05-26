@@ -43,6 +43,13 @@ export function normalizeOptionalString(value) {
   return value.trim();
 }
 
+export function formatTokenCount(tokens) {
+  if (!Number.isFinite(tokens) || tokens < 0) return null;
+  if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(1)}M`;
+  if (tokens >= 1_000) return `${(tokens / 1_000).toFixed(1)}K`;
+  return String(tokens);
+}
+
 export function getCacheRoot() {
   if (process.platform === "darwin") {
     return path.join(os.homedir(), "Library", "Caches");

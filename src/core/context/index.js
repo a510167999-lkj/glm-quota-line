@@ -68,7 +68,8 @@ export function getContextData(input, options = {}) {
     remainingPercent: result.remaining,
     modelId,
     windowSize,
-    severity: getSeverity(result.used)
+    severity: getSeverity(result.used),
+    tokenUsage
   };
 }
 

@@ -27,7 +27,9 @@ export function parseTokenUsage(currentUsage) {
     return null;
   }
 
-  return { input: safeInput, output: safeOutput, cacheRead: safeCacheRead, cacheCreation: safeCacheCreation, total };
+  const totalAll = safeInput + safeOutput + safeCacheRead + safeCacheCreation;
+
+  return { input: safeInput, output: safeOutput, cacheRead: safeCacheRead, cacheCreation: safeCacheCreation, total, totalAll };
 }
 
 export function parseApiPercentages(contextWindow) {

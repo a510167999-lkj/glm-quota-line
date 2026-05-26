@@ -3,7 +3,8 @@ export const COMPONENT_TYPES = {
   PRIMARY: "5h",
   WEEKLY: "week",
   RESET: "reset",
-  CONTEXT: "ctx"
+  CONTEXT: "ctx",
+  SESSION_TOKENS: "ses"
 };
 
 export const STYLEABLE_COMPONENTS = new Set([
@@ -16,7 +17,8 @@ export const HIDABLE_COMPONENTS = new Set([
   COMPONENT_TYPES.MODEL,
   COMPONENT_TYPES.WEEKLY,
   COMPONENT_TYPES.RESET,
-  COMPONENT_TYPES.CONTEXT
+  COMPONENT_TYPES.CONTEXT,
+  COMPONENT_TYPES.SESSION_TOKENS
 ]);
 
 export const REQUIRED_COMPONENTS = new Set([COMPONENT_TYPES.PRIMARY]);
@@ -38,7 +40,8 @@ export const DEFAULT_LINES = [
       { type: COMPONENT_TYPES.PRIMARY, style: "bar" },
       { type: COMPONENT_TYPES.WEEKLY, enabled: true, style: "bar" },
       { type: COMPONENT_TYPES.RESET, enabled: true },
-      { type: COMPONENT_TYPES.CONTEXT, enabled: true, style: "bar" }
+      { type: COMPONENT_TYPES.CONTEXT, enabled: true, style: "bar" },
+      { type: COMPONENT_TYPES.SESSION_TOKENS, enabled: true }
     ]
   }
 ];
